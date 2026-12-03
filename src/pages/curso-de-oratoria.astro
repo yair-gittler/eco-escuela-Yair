@@ -140,11 +140,11 @@ const faqLinks: Record<string, { href: string; label: string }> = {
     <div class="container mx-auto px-6 lg:px-8">
       <span class="text-xs font-black uppercase tracking-[0.16em] text-black/50">Formato</span>
       <h2 class="mt-4 text-3xl font-black leading-tight sm:text-4xl">Así se entrena en ECO</h2>
-      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         {formatCards.map((c) => (
-          <div class="rounded-2xl bg-white p-6">
+          <div class="min-w-0 rounded-2xl bg-white p-6 xl:p-5">
             <span class="block h-1.5 w-10 rounded-full bg-primary" aria-hidden="true"></span>
-            <h3 class="mt-5 text-lg font-black leading-snug">{c.title}</h3>
+            <h3 class="mt-5 text-lg font-black leading-snug hyphens-auto [overflow-wrap:anywhere]" lang="es">{c.title}</h3>
             <p class="mt-2 text-sm leading-6 text-black/70">{c.text}</p>
           </div>
         ))}
