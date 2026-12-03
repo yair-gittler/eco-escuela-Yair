@@ -1,5 +1,8 @@
 export const courseOffer = {
   price: 5900,
+  onlinePrice: 4900,
+  onlinePriceUsd: 290,
+  deposit: 3000,
   maxPeople: 8,
 };
 
@@ -22,5 +25,7 @@ export const courseCities = [
 
 export const courseWhatsapp = (city: string, dates: string, hours: string) =>
   `https://wa.me/525530281898?text=${encodeURIComponent(`Hola, me interesa el Curso Intensivo de Oratoria y Comunicación en ${city}, del ${dates}, de ${hours}. ¿Tienen disponibilidad y cuál es la sede?`)}`;
+
+export const whatsappLink = (text: string) => `https://wa.me/525530281898?text=${encodeURIComponent(text)}`;
 
 export const formatPrice = (price: number) => `$${price.toLocaleString("es-MX")}`;
