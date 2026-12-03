@@ -4,15 +4,15 @@ import Layout from "@layouts/Layout.astro";
 import Companies from "@components/home/Companies.astro";
 import Footer from "@components/home/Footer.astro";
 import quoteIcon from "@assets/svgs/comillas.svg";
-import heroImg from "@assets/imgs/graduados-oratoria.png";
-import yairImg from "@assets/imgs/yair.png";
 import { courseCities, courseOffer, courseWhatsapp, formatPrice, whatsappLink } from "../data/courseSessions";
 import { modules, formatCards, cursoTestimonials, faqGroups, closingQuotes } from "../data/cursoContent";
 
-const nextSession = courseCities
+const upcomingAll = courseCities
   .flatMap(({ city, sessions }) => sessions.map((s) => ({ city, ...s })))
   .sort((a, b) => a.start.localeCompare(b.start))
-  .find((s) => s.end >= new Date().toISOString().slice(0, 10));
+  .filter((s) => s.end >= new Date().toISOString().slice(0, 10));
+const nextSession = upcomingAll[0];
+const upcoming = upcomingAll.slice(0, 4);
 
 const waFechas = whatsappLink("Hola, me interesa el Curso Intensivo de Oratoria y Comunicación, pero no me cuadran las fechas. ¿Me avisan de próximos grupos?");
 const waCiudad = whatsappLink("Hola, me gustaría que el Curso Intensivo de Oratoria y Comunicación llegue a mi ciudad. Vivo en: ");
@@ -35,11 +35,7 @@ const faqLinks: Record<string, { href: string; label: string }> = {
         <h1 class="mt-5 text-4xl font-black leading-[0.98] sm:text-5xl lg:text-6xl">Curso Intensivo de Oratoria y Comunicación</h1>
         <p class="mt-5 max-w-xl text-lg leading-8 text-black/70">Un entrenamiento práctico para desarrollar tu voz, estructurar tus ideas y hablar frente a otros con seguridad.</p>
 
-        <dl class="mt-8 grid gap-px overflow-hidden rounded-2xl border border-black/10 bg-black/10 sm:grid-cols-3">
-          <div class="bg-[#f7f7f5] p-4">
-            <dt class="text-xs font-black uppercase tracking-wider text-black/50">Próximo grupo</dt>
-            <dd class="mt-1 font-black leading-snug">{nextSession ? `${nextSession.city} · ${nextSession.dates.replace(/ de 20\d\d/, "")}` : "Nuevas fechas pronto"}</dd>
-          </div>
+        <dl class="mt-8 grid gap-px overflow-hidden rounded-2xl border border-black/10 bg-black/10 sm:grid-cols-2">
           <div class="bg-[#f7f7f5] p-4">
             <dt class="text-xs font-black uppercase tracking-wider text-black/50">Modalidad</dt>
             <dd class="mt-1 font-black leading-snug">Presencial o en línea</dd>
@@ -53,8 +49,7 @@ const faqLinks: Record<string, { href: string; label: string }> = {
         <p class="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <span class="text-4xl font-black tracking-tight">{formatPrice(courseOffer.price)}</span>
           <span class="text-sm font-black">MXN presencial</span>
-          <span class="text-black/40" aria-hidden="true">·</span>
-          <span class="text-base font-bold text-black/70">{formatPrice(courseOffer.onlinePrice)} MXN en línea (USD {courseOffer.onlinePriceUsd} desde fuera de México)</span>
+          <span class="w-full text-base font-bold text-black/70">{formatPrice(courseOffer.onlinePrice)} MXN en línea (USD {courseOffer.onlinePriceUsd} desde fuera de México)</span>
         </p>
 
         <div class="mt-8 flex w-full max-w-xl flex-col gap-4 sm:flex-row">
@@ -63,9 +58,18 @@ const faqLinks: Record<string, { href: string; label: string }> = {
         </div>
         <p class="mt-5 text-sm leading-6 text-black/60">¿No te cuadran las fechas? <a class="font-bold text-black underline underline-offset-4" href="#no-te-cuadran">Déjanos tus datos</a> y te avisamos cuando abramos un curso en tu ciudad.</p>
       </div>
-      <div class="overflow-hidden rounded-2xl shadow-[0_18px_60px_rgba(0,0,0,0.16)]">
-        <Image src={heroImg} alt="Un grupo de ECO al terminar el curso con sus diplomas" class="block aspect-[4/3] w-full object-cover" widths={[480, 768, 1200]} sizes="(min-width: 1024px) 50vw, 100vw" loading="eager" fetchpriority="high" />
-      </div>
+      <aside class="rounded-2xl bg-[#151515] p-7 text-white shadow-[0_18px_60px_rgba(0,0,0,0.16)] sm:p-9">
+        <p class="text-xs font-black uppercase tracking-[0.16em] text-primary">Próximos grupos</p>
+        <ul class="mt-5 divide-y divide-white/15">
+          {upcoming.map((s) => (
+            <li class="flex items-baseline justify-between gap-4 py-4 first:pt-0">
+              <span class="text-lg font-black">{s.city}</span>
+              <span class="text-right text-white/75">{s.dates.replace(/ de 20\d\d/, "")}<span class="block text-sm text-white/50">{s.hours}</span></span>
+            </li>
+          ))}
+        </ul>
+        <a class="eco-button eco-button-primary mt-6 w-full" href="#fechas">Ver todas las fechas</a>
+      </aside>
     </div>
   </section>
 
@@ -224,9 +228,6 @@ const faqLinks: Record<string, { href: string; label: string }> = {
         </footer>
       </article>
       <aside class="flex flex-col gap-8 lg:sticky lg:top-28 lg:self-start">
-        <div class="overflow-hidden rounded-2xl bg-white">
-          <Image src={yairImg} alt="Yair Unikel, director y fundador de ECO" class="block aspect-[4/5] w-full object-cover object-top" widths={[400, 700]} sizes="(min-width: 1024px) 30vw, 100vw" />
-        </div>
         <div class="postit rounded-md bg-primary p-6 shadow-[0_12px_30px_rgba(0,0,0,0.12)]">
           <p class="text-base leading-7">Además de dirigir ECO e YGU (nuestra agencia de mercadotecnia y comunicación), trabajo con personas, empresas y organizaciones en distintos formatos relacionados con comunicación, liderazgo y desarrollo personal. Si tienes alguna duda, quieres agendar una sesión privada, explorar colaboraciones, conferencias o programas para empresas, o simplemente ponerte en contacto, escríbeme directamente aquí.</p>
           <a class="eco-button eco-button-dark mt-5 w-full" href={waYair} target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
