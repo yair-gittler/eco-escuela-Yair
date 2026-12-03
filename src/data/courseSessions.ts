@@ -1,9 +1,5 @@
 export const courseOffer = {
-  regularPrice: 6900,
-  earlyBirdPrice: 5900,
-  earlyBirdUntil: "30 de noviembre de 2026",
-  // Exclusive deadline: midnight in Mexico City after November 30.
-  earlyBirdEndsAt: "2026-12-01T00:00:00-06:00",
+  price: 5900,
   maxPeople: 8,
 };
 
