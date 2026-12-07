@@ -124,12 +124,14 @@ const labelClass = "block text-sm font-black";
         </div>
         <form id="empresas-form" name="Empresas" method="POST" action="/empresas/?enviado=1#cotizar" data-netlify="true" netlify-honeypot="bot-field" class="grid gap-5 sm:grid-cols-2">
           <input type="hidden" name="form-name" value="Empresas" />
+          <input type="hidden" name="tema" value="Empresas" />
           <p class="hidden"><label>No llenar: <input name="bot-field" /></label></p>
           <label class={labelClass}>Nombre<input class={fieldClass} name="nombre" autocomplete="name" required /></label>
           <label class={labelClass}>Empresa<input class={fieldClass} name="empresa" autocomplete="organization" required /></label>
           <label class={labelClass}>Puesto<input class={fieldClass} name="puesto" autocomplete="organization-title" /></label>
-          <label class={labelClass}>Correo o WhatsApp<input class={fieldClass} name="contacto" required /></label>
-          <label class:list={[labelClass, "sm:col-span-2"]}>Número aproximado de personas<input class={fieldClass} name="personas" inputmode="numeric" /></label>
+          <label class={labelClass}>Correo<input class={fieldClass} type="email" name="correo" autocomplete="email" required /></label>
+          <label class={labelClass}>WhatsApp <span class="font-normal text-black/50">(opcional)</span><input class={fieldClass} type="tel" name="whatsapp" autocomplete="tel" /></label>
+          <label class={labelClass}>Número aproximado de personas<input class={fieldClass} name="personas" inputmode="numeric" /></label>
           <label class:list={[labelClass, "sm:col-span-2"]}>¿Qué les gustaría trabajar?<textarea class={fieldClass} name="mensaje" rows="4"></textarea></label>
           <p class="text-xs leading-5 text-black/50 sm:col-span-2">Usamos tus datos solo para responderte. Consulta el <a class="underline" href="/aviso-de-privacidad">aviso de privacidad</a>.</p>
           <button type="submit" class="eco-button eco-button-primary sm:col-span-2 sm:justify-self-start">Solicitar propuesta</button>

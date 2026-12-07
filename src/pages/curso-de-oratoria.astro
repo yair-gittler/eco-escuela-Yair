@@ -16,8 +16,6 @@ const upcomingByCity = courseCities
   .map(({ city, sessions }) => ({ city, sessions: sessions.filter((x) => x.end >= new Date().toISOString().slice(0, 10)) }))
   .filter((c) => c.sessions.length > 0);
 
-const waFechas = whatsappLink("Hola, me interesa el Curso Intensivo de Oratoria y Comunicación, pero no me cuadran las fechas. ¿Me avisan de próximos grupos?");
-const waCiudad = whatsappLink("Hola, me gustaría que el Curso Intensivo de Oratoria y Comunicación llegue a mi ciudad. Vivo en: ");
 const waYair = whatsappLink("Hola Yair, te escribo desde la página del curso de ECO.");
 const faqLinks: Record<string, { href: string; label: string }> = {
   "¿Puedo pedir un curso para mi empresa?": { href: "/empresas", label: "Ver programas para empresas" },
@@ -270,15 +268,38 @@ const faqLinks: Record<string, { href: string; label: string }> = {
           </article>
         ))}
       </div>
-      <div id="no-te-cuadran" class="mt-8 flex scroll-mt-28 flex-col gap-6 rounded-2xl border border-white/20 p-7 lg:flex-row lg:items-center lg:justify-between">
+      <div id="no-te-cuadran" class="mt-8 scroll-mt-28 rounded-2xl border border-white/20 p-7 sm:p-9">
         <div class="max-w-xl">
           <h3 class="text-2xl font-black text-primary">¿No te cuadran las fechas?</h3>
           <p class="mt-2 leading-7 text-white/75">Déjanos tus datos y te avisamos cuando abramos nuevas fechas o cuando ECO llegue a tu ciudad.</p>
         </div>
-        <div class="flex flex-col gap-3 sm:flex-row">
-          <a class="eco-button eco-button-primary text-sm" href={waFechas} target="_blank" rel="noopener noreferrer">Quiero enterarme de próximos cursos</a>
-          <a class="eco-button border-[1.5px] border-white text-sm text-white" href={waCiudad} target="_blank" rel="noopener noreferrer">Quiero que el curso llegue a mi ciudad</a>
-        </div>
+        <p id="interesados-ok" class="mt-6 hidden text-lg font-black text-white" role="status">¡Listo! Te avisamos en cuanto haya fechas para ti.</p>
+        <form id="interesados-form" name="Interesados" method="POST" action="/curso-de-oratoria/?enviado=1#no-te-cuadran" data-netlify="true" netlify-honeypot="bot-field" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <input type="hidden" name="form-name" value="Interesados" />
+          <p class="hidden"><label>No llenar: <input name="bot-field" /></label></p>
+          <label class="block text-sm font-black sm:col-span-2 lg:col-span-3">¿Qué te gustaría?
+            <select class="int-field" name="origen" required>
+              <option value="Web: No me cuadran las fechas">Enterarme de próximas fechas</option>
+              <option value="Web: Que ECO llegue a mi ciudad">Que el curso llegue a mi ciudad</option>
+            </select>
+          </label>
+          <label class="block text-sm font-black">Nombre<input class="int-field" name="nombre" autocomplete="name" required /></label>
+          <label class="block text-sm font-black">Correo<input class="int-field" type="email" name="correo" autocomplete="email" required /></label>
+          <label class="block text-sm font-black">WhatsApp <span class="font-normal text-white/50">(opcional)</span><input class="int-field" type="tel" name="whatsapp" autocomplete="tel" /></label>
+          <label class="block text-sm font-black">Ciudad<input class="int-field" name="ciudad" autocomplete="address-level2" required /></label>
+          <label class="block text-sm font-black">País<input class="int-field" name="pais" autocomplete="country-name" value="México" /></label>
+          <label class="block text-sm font-black">Modalidad
+            <select class="int-field" name="modalidad">
+              <option>Cualquiera</option>
+              <option>Presencial</option>
+              <option>En línea</option>
+            </select>
+          </label>
+          <div class="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center lg:col-span-3">
+            <button type="submit" class="eco-button eco-button-primary">Avísenme</button>
+            <p class="text-xs leading-5 text-white/50">Usamos tus datos solo para avisarte. Consulta el <a class="underline" href="/aviso-de-privacidad">aviso de privacidad</a>.</p>
+          </div>
+        </form>
       </div>
     </div>
   </section>
@@ -332,10 +353,23 @@ const faqLinks: Record<string, { href: string; label: string }> = {
   <Footer />
 </Layout>
 
+<script>
+  function showInteresados() {
+    if (new URLSearchParams(location.search).get("enviado") !== "1") return;
+    document.getElementById("interesados-form")?.classList.add("hidden");
+    document.getElementById("interesados-ok")?.classList.remove("hidden");
+  }
+  showInteresados();
+  document.addEventListener("astro:page-load", showInteresados);
+</script>
+
 <style>
   .date-card { border-top: 4px solid var(--color-primary); }
   .postit { transform: rotate(-1.5deg); }
   .signature { font-family: "Brush Script MT", "Segoe Script", cursive; }
   .faq summary::-webkit-details-marker { display: none; }
+  .int-field { margin-top: 0.5rem; display: block; width: 100%; border-radius: 0.75rem; border: 1px solid rgb(255 255 255 / 0.2); background: rgb(255 255 255 / 0.06); padding: 0.75rem 1rem; font-weight: 400; color: white; outline: none; }
+  .int-field:focus { border-color: var(--color-primary); }
+  .int-field option { color: #151515; }
   @media (prefers-reduced-motion: reduce) { .postit { transform: none; } }
 </style>
