@@ -21,12 +21,45 @@ const faqLinks: Record<string, { href: string; label: string }> = {
   "¿Puedo pedir un curso para mi empresa?": { href: "/empresas", label: "Ver programas para empresas" },
   "¿Puedo pedir un curso o sesiones privadas?": { href: "/sesiones-privadas", label: "Conocer las sesiones privadas" },
 };
+
+const courseSchema = {
+  "@context": "https://schema.org",
+  "@type": "Course",
+  name: "Curso Intensivo de Oratoria y Comunicación",
+  description: "Entrenamiento práctico para hablar en público con claridad, presencia y seguridad. Cinco módulos, grupos de máximo 8 personas y 80% práctica.",
+  url: "https://escuelaeco.com/curso-de-oratoria/",
+  inLanguage: "es",
+  provider: { "@type": "EducationalOrganization", name: "ECO, Escuela de Comunicación y Oratoria", url: "https://escuelaeco.com" },
+  offers: [
+    { "@type": "Offer", category: "Presencial", price: courseOffer.price, priceCurrency: "MXN", availability: "https://schema.org/InStock", url: "https://escuelaeco.com/curso-de-oratoria/" },
+    { "@type": "Offer", category: "En línea", price: courseOffer.onlinePrice, priceCurrency: "MXN", availability: "https://schema.org/InStock", url: "https://escuelaeco.com/curso-de-oratoria/" },
+  ],
+  hasCourseInstance: courseCities.flatMap(({ city, sessions }) =>
+    sessions.filter((sn) => sn.end >= new Date().toISOString().slice(0, 10)).map((sn) => ({
+      "@type": "CourseInstance",
+      courseMode: "Onsite",
+      startDate: sn.start,
+      endDate: sn.end,
+      location: { "@type": "Place", name: city, address: { "@type": "PostalAddress", addressLocality: city === "CDMX" ? "Ciudad de México" : city, addressCountry: "MX" } },
+      instructor: { "@type": "Person", name: "Yair Unikel" },
+    }))
+  ),
+};
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqGroups.flatMap((g) => g.items.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } }))),
+};
 ---
 
 <Layout
   title="Curso Intensivo de Oratoria y Comunicación | ECO"
   description="Un entrenamiento práctico para desarrollar tu voz, estructurar tus ideas y hablar frente a otros con seguridad. Grupos de máximo 8 personas."
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(courseSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </Fragment>
   <!-- 1. Hero -->
   <section class="bg-white">
     <div class="container mx-auto grid items-center gap-10 px-6 py-14 lg:grid-cols-[1fr_1fr] lg:px-8 lg:py-20">
