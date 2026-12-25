@@ -10,7 +10,7 @@ export const empresaFormats = [
   {
     title: "Sesiones individuales o seguimiento con equipos",
     text: "Acompañamiento uno a uno o sesiones de seguimiento para líderes y equipos que quieren profundizar lo trabajado.",
-    link: { href: "/sesiones-privadas", label: "Conocer las sesiones privadas" },
+    link: { href: "/sesiones-privadas/", label: "Conocer las sesiones privadas" },
   },
   {
     title: "Consultoría en comunicación",

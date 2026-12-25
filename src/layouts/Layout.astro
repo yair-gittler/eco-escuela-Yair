@@ -8,8 +8,9 @@ export interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  noindex?: boolean;
 }
-const { title = "ECO | Escuela de Comunicación y Oratoria", description = "", ogImage } = Astro.props;
+const { title = "ECO | Escuela de Comunicación y Oratoria", description = "", ogImage, noindex = false } = Astro.props;
 const site = "https://escuelaeco.com";
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const canonical = site + (path === "/" ? "/" : path + "/");
@@ -29,6 +30,8 @@ const organization = {
   founder: { "@type": "Person", name: "Yair Unikel", sameAs: ["https://www.linkedin.com/in/yair-unikel-049218107/", "https://www.instagram.com/yairgitt"] },
   areaServed: ["MX", "Latinoamérica"],
 };
+// Le dice a Google con qué nombre mostrar el sitio en los resultados.
+const website = { "@context": "https://schema.org", "@type": "WebSite", name: "ECO, Escuela de Comunicación y Oratoria", alternateName: ["ECO", "Escuela ECO"], url: site + "/" };
 ---
 
 <!doctype html>
@@ -51,7 +54,7 @@ const organization = {
     <title>{title}</title>
     <meta name="description" content={description} />
 
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="ECO, Escuela de Comunicación y Oratoria" />
@@ -68,6 +71,7 @@ const organization = {
     <meta name="twitter:image" content={image} />
 
     <script type="application/ld+json" set:html={JSON.stringify(organization)} />
+    {path === "/" && <script type="application/ld+json" set:html={JSON.stringify(website)} />}
     <slot name="head" />
 
     <ClientRouter />
